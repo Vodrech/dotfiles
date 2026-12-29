@@ -197,6 +197,20 @@ hl.window_rule({
     no_focus = true,
 })
 
+hl.window_rule({
+    -- RuneLite (Java) tooltips are separate "win0" windows. If they take focus,
+    -- Java closes and reopens them in a loop, which makes the border flicker.
+    name  = "runelite-tooltip-focus",
+    match = {
+        class    = "^net-runelite-client-RuneLite$",
+        title    = "^win[0-9]+$",
+        xwayland = true,
+        float    = true,
+    },
+
+    no_initial_focus = true,
+})
+
 -- Layer rules also return a handle.
 -- local overlayLayerRule = hl.layer_rule({
 --     name  = "no-anim-overlay",
